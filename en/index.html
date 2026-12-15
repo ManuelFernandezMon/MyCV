@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel Fernández — Cybersecurity Track (EN)</title>
+<style>
+  :root{
+    --navy:#0b1f33;
+    --navy-deep:#071420;
+    --teal:#2dd4bf;
+    --teal-dim:#1f8f82;
+    --ice:#e7f1f1;
+    --paper:#f6f7f5;
+    --ink:#16252f;
+    --line:rgba(45,212,191,0.25);
+    --mono: "IBM Plex Mono", "Courier New", monospace;
+    --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Source Serif Pro", Georgia, serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+  }
+  a{color:var(--teal-dim); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .container{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:
+      radial-gradient(circle at 18% 20%, rgba(45,212,191,0.12), transparent 45%),
+      linear-gradient(180deg, var(--navy-deep), var(--navy));
+    color:var(--ice);
+    padding:88px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(2.4rem, 4vw, 3.4rem);
+    line-height:1.08;
+    margin:0 0 16px;
+    letter-spacing:-0.01em;
+  }
+  .hero p.lede{
+    font-size:1.05rem;
+    color:#c9d8d8;
+    max-width:46ch;
+    margin:0 0 28px;
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:#9fb6b6;
+  }
+  .hero-meta span{display:flex; gap:8px; align-items:baseline;}
+  .hero-meta b{color:var(--ice); font-weight:600;}
+
+  /* signature element: live "active enrollment" status panel */
+  .status-panel{
+    background: linear-gradient(165deg, rgba(11,31,51,0.9), rgba(7,20,32,0.95));
+    border:1px solid rgba(45,212,191,0.3);
+    border-radius:10px;
+    padding:18px 18px 14px;
+    max-width:360px;
+    margin:0 auto;
+    box-shadow:0 18px 40px -12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .panel-head{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:#7a9090;
+    padding-bottom:12px;
+    margin-bottom:12px;
+    border-bottom:1px solid rgba(45,212,191,0.18);
+  }
+  .panel-head .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(45,212,191,0.6);
+    animation:pulseDot 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseDot{
+    0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0.45);}
+    50%{box-shadow:0 0 0 6px rgba(45,212,191,0);}
+  }
+  .panel-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 0;
+  }
+  .panel-row + .panel-row{border-top:1px solid rgba(255,255,255,0.05);}
+  .ping{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    flex-shrink:0;
+    box-shadow:0 0 8px 1px rgba(45,212,191,0.7);
+  }
+  .panel-text{display:flex; flex-direction:column; flex-grow:1; min-width:0;}
+  .inst-name{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:13px;
+    color:var(--ice);
+    letter-spacing:0.03em;
+  }
+  .inst-prog{
+    font-size:11.5px;
+    color:#8fa6a6;
+    margin-top:1px;
+  }
+  .panel-term{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--teal);
+    background:rgba(45,212,191,0.1);
+    border:1px solid rgba(45,212,191,0.3);
+    border-radius:4px;
+    padding:3px 7px;
+    flex-shrink:0;
+  }
+  .panel-foot{
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid rgba(45,212,191,0.18);
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:#5d7070;
+    text-align:center;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- NAV ---------- */
+  nav.subnav{
+    background:var(--navy-deep);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0; z-index:10;
+  }
+  nav.subnav .container{
+    display:flex;
+    gap:26px;
+    overflow-x:auto;
+    padding-top:14px;
+    padding-bottom:14px;
+  }
+  nav.subnav a{
+    color:#9fb6b6;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  nav.subnav a:hover{color:var(--teal); text-decoration:none;}
+
+  nav.subnav a.lang-switch{margin-left:auto; color:var(--teal); border:1px solid var(--teal-dim); border-radius:3px; padding:0 8px;}
+  nav.subnav a.lang-switch:hover{background:rgba(45,212,191,0.1);}
+  /* ---------- SECTIONS ---------- */
+  main section{
+    padding:64px 0;
+    border-bottom:1px solid #e1e6e2;
+  }
+  main section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:32px;
+  }
+  .section-head .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--teal-dim);
+    letter-spacing:0.14em;
+    border:1px solid var(--teal-dim);
+    border-radius:3px;
+    padding:3px 8px;
+  }
+  .section-head h2{
+    font-family:var(--serif);
+    font-size:1.6rem;
+    margin:0;
+    color:var(--navy);
+  }
+
+  /* Summary */
+  .summary-text{
+    font-size:1.05rem;
+    max-width:68ch;
+    color:#2c3d40;
+  }
+  .summary-text strong{color:var(--navy);}
+
+  /* Education timeline — three concurrent tracks, not sequential, so shown as parallel lanes */
+  .lanes{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:18px;
+  }
+  .lane{
+    display:grid;
+    grid-template-columns: 160px 1fr 110px;
+    gap:18px;
+    align-items:start;
+    background:#fff;
+    border:1px solid #e1e6e2;
+    border-left:3px solid var(--teal);
+    border-radius:6px;
+    padding:18px 20px;
+  }
+  .lane .inst{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--navy);
+    font-weight:700;
+    letter-spacing:0.02em;
+  }
+  .lane .inst small{display:block; font-weight:400; color:#5d7070; font-size:11px; margin-top:4px;}
+  .lane .prog h3{margin:0 0 4px; font-size:1rem; color:var(--ink);}
+  .lane .prog p{margin:0; font-size:0.92rem; color:#5d7070;}
+  .lane .span{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--teal-dim);
+    text-align:right;
+    white-space:nowrap;
+  }
+
+  /* Experience */
+  .job{
+    background:#fff;
+    border:1px solid #e1e6e2;
+    border-radius:6px;
+    padding:22px 24px;
+  }
+  .job-head{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .job-head h3{margin:0; font-size:1.1rem; color:var(--navy);}
+  .job-head .role{font-family:var(--mono); font-size:12px; color:var(--teal-dim);}
+  ul.job-tasks{margin:10px 0 0; padding-left:20px; color:#2c3d40;}
+  ul.job-tasks li{margin-bottom:6px;}
+
+  /* Skills */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:22px;
+  }
+  .skill-cat h3{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal-dim);
+    margin:0 0 12px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    background:var(--navy);
+    color:var(--ice);
+    font-family:var(--mono);
+    font-size:12px;
+    padding:6px 11px;
+    border-radius:14px;
+  }
+
+  /* Projects */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:20px;
+  }
+  .proj-card{
+    background:#fff;
+    border:1px solid #e1e6e2;
+    border-radius:6px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .proj-card .status{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--teal-dim);
+    align-self:flex-start;
+    border:1px solid var(--teal-dim);
+    border-radius:3px;
+    padding:2px 7px;
+  }
+  .proj-card h3{margin:0; font-size:1.05rem; color:var(--navy);}
+  .proj-card p{margin:0; font-size:0.92rem; color:#5d7070; flex-grow:1;}
+  .proj-card .stack{font-family:var(--mono); font-size:11px; color:#7a9090;}
+
+  /* Certifications */
+  .cert-list{display:flex; flex-direction:column; gap:14px;}
+  .cert-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:1px dashed #d6dcd6;
+    padding-bottom:10px;
+  }
+  .cert-row .name{font-weight:600; color:var(--navy);}
+  .cert-row .meta{font-family:var(--mono); font-size:12px; color:#7a9090;}
+
+  /* Languages */
+  .lang-grid{display:flex; gap:28px; flex-wrap:wrap;}
+  .lang-item{min-width:160px;}
+  .lang-item .name{font-weight:600; color:var(--navy); margin-bottom:6px;}
+  .meter{height:6px; background:#e1e6e2; border-radius:4px; overflow:hidden;}
+  .meter span{display:block; height:100%; background:var(--teal);}
+  .lang-item .level{font-family:var(--mono); font-size:11px; color:#7a9090; margin-top:6px;}
+
+  /* Contact */
+  footer.contact{
+    background:var(--navy-deep);
+    color:var(--ice);
+    padding:56px 0 40px;
+  }
+  footer.contact h2{font-family:var(--serif); font-size:1.5rem; margin:0 0 22px;}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:18px;
+  }
+  .contact-item{
+    font-family:var(--mono);
+    font-size:13px;
+    color:#c9d8d8;
+  }
+  .contact-item .label{display:block; color:var(--teal); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:5px;}
+  .contact-item a{color:#e7f1f1;}
+  footer .foot-note{margin-top:40px; font-family:var(--mono); font-size:11px; color:#5d7070;}
+
+  @media (max-width: 760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .status-panel{max-width:100%;}
+    .lane{grid-template-columns:1fr; gap:8px;}
+    .lane .span{text-align:left;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Cybersecurity Track // Panama</p>
+      <h1>Manuel Fernández</h1>
+      <p class="lede">Construction professional building a parallel path into cybersecurity — running three concurrent academic tracks (ITSE, UTP, UEM) while applying networking and security fundamentals to real projects.</p>
+      <div class="hero-meta">
+        <span>📍 <b>Panama</b></span>
+        <span>✉️ <b>manifernandez2205@gmail.com</b></span>
+        <span>☎ <b>6171-6908</b></span>
+      </div>
+    </div>
+    <div class="status-panel" aria-label="Academic programs currently in progress">
+      <div class="panel-head">
+        <span class="dot"></span>
+        <span>ACTIVE_ENROLLMENT.log</span>
+      </div>
+      <div class="panel-row">
+        <span class="ping"></span>
+        <div class="panel-text">
+          <span class="inst-name">ITSE</span>
+          <span class="inst-prog">Cybersecurity Technician</span>
+        </div>
+        <span class="panel-term">26–28</span>
+      </div>
+      <div class="panel-row">
+        <span class="ping"></span>
+        <div class="panel-text">
+          <span class="inst-name">UTP</span>
+          <span class="inst-prog">CCNA Course</span>
+        </div>
+        <span class="panel-term">26–27</span>
+      </div>
+      <div class="panel-row">
+        <span class="ping"></span>
+        <div class="panel-text">
+          <span class="inst-name">UEM</span>
+          <span class="inst-prog">Cybersecurity Engineering</span>
+        </div>
+        <span class="panel-term">24–28</span>
+      </div>
+      <div class="panel-foot">3 tracks running concurrently</div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav">
+  <div class="container">
+    <a href="#summary">Summary</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certs">Certifications</a>
+    <a href="#languages">Languages</a>
+    <a href="#contact">Contact</a>
+    <a class="lang-switch" href="/" hreflang="es" lang="es">ES</a>
+  </div>
+</nav>
+
+<main>
+
+  <section id="summary">
+    <div class="container">
+      <div class="section-head"><span class="tag">01</span><h2>Summary</h2></div>
+      <p class="summary-text">
+        Professional with hands-on experience in the construction sector, currently pursuing <strong>three academic tracks in parallel</strong>: the Cybersecurity Technician program at ITSE, the CCNA course at UTP, and an online Cybersecurity Engineering degree at UEM. Combines practical networking skills (Wireshark, Packet Tracer, Active Directory/GPO) with self-driven development projects — from a QR attendance system to price comparison tools — to build a solid technical foundation oriented toward information security.
+      </p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head"><span class="tag">02</span><h2>Education — parallel tracks</h2></div>
+      <div class="lanes">
+        <div class="lane">
+          <div class="inst">ITSE<small>Instituto Técnico Superior Especializado</small></div>
+          <div class="prog">
+            <h3>Cybersecurity Technician (Técnico en Ciberseguridad)</h3>
+            <p>Technical program focused on hardware/software fundamentals, operating systems, networking and security. Currently in the 2nd term of 2026.</p>
+          </div>
+          <div class="span">2026 – 2028</div>
+        </div>
+        <div class="lane">
+          <div class="inst">UTP<small>Universidad Tecnológica de Panamá</small></div>
+          <div class="prog">
+            <h3>CCNA Course (Cisco Certified Network Associate)</h3>
+            <p>Training in Cisco networking fundamentals: IP addressing, OSI/TCP-IP models, switching and routing. Introduction to Networks (ITN) course completed, modules 1–17.</p>
+          </div>
+          <div class="span">2026 – 2027</div>
+        </div>
+        <div class="lane">
+          <div class="inst">UEM<small>Universidad Europea de Madrid (online)</small></div>
+          <div class="prog">
+            <h3>Cybersecurity Engineering</h3>
+            <p>Online university program with a broad focus on information security, complementing the technical training with an engineering foundation.</p>
+          </div>
+          <div class="span">2024 – 2028</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head"><span class="tag">03</span><h2>Experience</h2></div>
+      <div class="job">
+        <div class="job-head">
+          <h3>Aplipol S.A.</h3>
+          <span class="role">Worker</span>
+        </div>
+        <ul class="job-tasks">
+          <li>Operational support on construction projects, coordinating on-site tasks.</li>
+          <li>Built an in-house QR-code attendance system to track on-site staff (see Projects).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head"><span class="tag">04</span><h2>Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h3>Networking</h3>
+          <div class="chip-row">
+            <span class="chip">Wireshark</span>
+            <span class="chip">Packet Tracer</span>
+            <span class="chip">VLAN / VLSM</span>
+            <span class="chip">OSI/TCP-IP Model</span>
+            <span class="chip">IPv4 Addressing</span>
+            <span class="chip">DNS</span>
+            <span class="chip">ARP</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Systems & Security</h3>
+          <div class="chip-row">
+            <span class="chip">Active Directory</span>
+            <span class="chip">Group Policy (GPO)</span>
+            <span class="chip">Windows Server 2022</span>
+            <span class="chip">VirtualBox</span>
+            <span class="chip">Linux (fundamentals)</span>
+            <span class="chip">Kali Linux (VM)</span>
+            <span class="chip">PowerShell</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Development</h3>
+          <div class="chip-row">
+            <span class="chip">HTML / CSS / JS</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+        <div class="skill-cat">
+          <h3>Tools</h3>
+          <div class="chip-row">
+            <span class="chip">Obsidian</span>
+            <span class="chip">Google Apps Script</span>
+            <span class="chip">Vercel</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">AI-Augmented Engineering</span>
+            <span class="chip">Prompt Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head"><span class="tag">05</span><h2>Projects</h2></div>
+      <div class="projects-grid">
+        <div class="proj-card">
+          <span class="status">Academic project</span>
+          <h3>Windows Server & Active Directory — CyberSecure Panamá</h3>
+          <p>9-phase final project on Windows Server: AD DS (cybersecure.local domain), GPOs, PowerShell automation, auditing and attack simulation.</p>
+          <span class="stack">Windows Server 2022 · AD DS · GPO · PowerShell · VirtualBox</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Academic project</span>
+          <h3>CSIRT Incident Analysis</h3>
+          <p>Case file CSIRT-2026-001: analysis of six cybersecurity cases (actor, motivation, attack, malware, crime and controls) for a fictional company.</p>
+          <span class="stack">Incident analysis · Security controls</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Academic project</span>
+          <h3>Enterprise LAN “Router Panamá”</h3>
+          <p>Enterprise network design in Packet Tracer with VLANs, VLSM subnetting and inter-VLAN routing. Group project.</p>
+          <span class="stack">Cisco Packet Tracer · VLAN · VLSM · Inter-VLAN</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">In production</span>
+          <h3>QR Attendance System</h3>
+          <p>Attendance tracking for construction staff via QR code, with GPS verification, selfie capture, PIN authentication and a multi-project admin panel.</p>
+          <span class="stack">HTML/JS · Google Apps Script · Supabase · Vercel</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Study tool</span>
+          <h3>SubnetPro</h3>
+          <p>AI assistant for CCNA subnetting: solves exercises, verifies calculations step by step and generates exam-style practice.</p>
+          <span class="stack">AI Engineering · Prompt Design</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">AI tool</span>
+          <h3>Concept Diagram Skill</h3>
+          <p>AI skill that generates branded, LinkedIn-ready technical diagrams from course notes.</p>
+          <span class="stack">AI Engineering · SVG · cairosvg</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Design / development</span>
+          <h3>Supermarket Price Comparison</h3>
+          <p>Full-stack app that compares prices across Panamanian supermarkets (Super 99, El Rey, Riba Smith, El Machetazo, Xtra) using automated daily scraping.</p>
+          <span class="stack">Next.js · Supabase · Python + Playwright</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Study system</span>
+          <h3>ITSE Vault in Obsidian</h3>
+          <p>Knowledge base of 70+ files organized in 10 modules, synced via GitHub, with ASCII diagrams and Excalidraw visuals.</p>
+          <span class="stack">Obsidian · GitHub Sync · Excalidraw · Dataview</span>
+        </div>
+        <div class="proj-card">
+          <span class="status">Deployed</span>
+          <h3>My Perfumes (PWA + APK)</h3>
+          <p>App to manage a perfume collection: ratings, occasion tags and a recommender. Runs as a website, PWA and Android APK with automated builds on GitHub Actions.</p>
+          <span class="stack">JavaScript · PWA · Android APK · GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="container">
+      <div class="section-head"><span class="tag">06</span><h2>Certifications & Additional Training</h2></div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <span class="name">Introduction to Cybersecurity</span>
+          <span class="meta">Cisco Networking Academy · Oct 2023 · 6 h</span>
+        </div>
+        <div class="cert-row">
+          <span class="name">Computer Hardware Basics</span>
+          <span class="meta">ITSE · Cisco Networking Academy · Jun 2026 · 6 h</span>
+        </div>
+        <div class="cert-row">
+          <span class="name">Introduction to Cisco Packet Tracer</span>
+          <span class="meta">ITSE · Cisco Networking Academy · May 2026</span>
+        </div>
+        <div class="cert-row">
+          <span class="name">Introduction to Modern AI</span>
+          <span class="meta">ITSE · Cisco Networking Academy · Jul 2026</span>
+        </div>
+        <div class="cert-row">
+          <span class="name">CCNA — Cisco Networking Fundamentals</span>
+          <span class="meta">UTP · in progress, 2026–2027</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="container">
+      <div class="section-head"><span class="tag">07</span><h2>Languages</h2></div>
+      <div class="lang-grid">
+        <div class="lang-item">
+          <div class="name">Spanish</div>
+          <div class="meter"><span style="width:100%"></span></div>
+          <div class="level">Native</div>
+        </div>
+        <div class="lang-item">
+          <div class="name">English</div>
+          <div class="meter"><span style="width:90%"></span></div>
+          <div class="level">Fluent / proficient</div>
+        </div>
+        <div class="lang-item">
+          <div class="name">French</div>
+          <div class="meter"><span style="width:55%"></span></div>
+          <div class="level">Intermediate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="container">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="label">Email</span>
+        <a href="mailto:manifernandez2205@gmail.com">manifernandez2205@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="label">Phone</span>
+        <a href="tel:+50761716908">+507 6171-6908</a>
+      </div>
+      <div class="contact-item">
+        <span class="label">Location</span>
+        <span>Panama</span>
+      </div>
+      <div class="contact-item">
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/manuel-fernandez-mon-b12963252" target="_blank" rel="noopener">manuel-fernandez-mon</a>
+      </div>
+    </div>
+    <p class="foot-note">Three institutions, one path into cybersecurity.</p>
+  </div>
+</footer>
+
+</body>
+</html>
